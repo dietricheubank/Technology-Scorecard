@@ -1,39 +1,53 @@
 # Technology Scorecard
 
-Data-backed executive IT scorecards with thresholds, trend direction and text reports.
+[![Python tests](https://github.com/dietricheubank/Technology-Scorecard/actions/workflows/test.yml/badge.svg)](https://github.com/dietricheubank/Technology-Scorecard/actions/workflows/test.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-**[Try the live demo](https://dietricheubank.github.io/demos/technology-scorecard/)** · All metrics are fictional.
+Turn a handful of service KPIs into an honest executive scorecard: what's on target, what isn't, and which way each one is moving.
 
-## Run
+**The decision it supports:** where should leadership attention go this period? Scorecards often get this wrong in a quiet way, by treating every number as "higher is better". Restoration time going up is bad news. Each KPI here declares its direction, so the status and the trend are judged the right way round.
 
-Requires Python 3.11+ and no third-party dependencies.
+[![Interactive demo: three fictional KPIs, one on target and two flagged for review](docs/images/demo.png)](https://dietricheubank.github.io/demos/technology-scorecard/)
+
+**[Try the live demo](https://dietricheubank.github.io/demos/technology-scorecard/)**. All metrics are fictional.
+
+## Quick start
+
+Python 3.11 or newer. No third-party packages.
 
 ```bash
+git clone https://github.com/dietricheubank/Technology-Scorecard.git
 cd Technology-Scorecard
-python app.py
+python cli.py examples/fictional-metrics.json
 python -m unittest discover -s tests -v
 ```
 
-## Design / scope
-
-This standalone public project includes a Python implementation, a JSON command-line runner, synthetic examples, and automated checks in GitHub Actions.
-
-The KPI definitions and thresholds are synthetic. A real scorecard needs documented data lineage, trend baselines, and governance for metric ownership.
-
-## Run from sample JSON
-
-```bash
-python cli.py examples/fictional-metrics.json
+```text
+$ python cli.py examples/fictional-metrics.json
+TECHNOLOGY SCORECARD — 1/3 on target
+Service availability: 99.91% / 99.9% [ON TARGET]
+Median restoration time: 3.2 hours / 2 hours [AT RISK]
+Milestones delivered: 87% / 90% [AT RISK]
 ```
 
-Results are derived from the input dataset, with direction-aware thresholds (higher is better for availability; lower is better for restoration time). The metrics are **fictional** and do not represent any employer's service performance. GitHub Actions runs tests on pushes and pull requests.
+Each metric in the JSON has a name, an actual, a target, a direction (`up` when higher is better, `down` when lower is better) and a unit.
 
-## Historical KPI trend analysis
+## What it answers
 
-The [history module](history.py) compares successive KPI snapshots, calculates change, and evaluates improving or declining trends according to whether higher or lower values are better. [Trend tests](tests/test_history.py) cover both directions and invalid duplicate periods.
+- **Which KPIs need attention:** each actual is compared with its target in the right direction ([`app.py`](app.py)).
+- **Which way things are moving:** successive snapshots show the change for each KPI and whether that change is an improvement ([`history.py`](history.py), [trend tests](tests/test_history.py)).
 
-The current browser demo is still a single-period view; trend analysis is available in Python and is not yet integrated into the browser UI.
+The [measurement workflow](docs/scorecard-workflow.md) shows where the scorecard fits: defining a KPI and its owner, validating data, explaining variances and assigning actions.
+
+## Limits
+
+- The browser demo shows a single period; trend analysis is in Python only for now.
+- Real scorecards need documented data lineage, baselines and an owner for each metric. The examples have none of that because they're made up.
+
+## How I built this
+
+The scorecard reflects how I've run operational reviews for IT services. I set the rules and decide what goes in; I use AI assistants, including Claude, to draft code, tests and documentation. The test suite runs on every push and pull request.
 
 ## License
 
-[MIT](LICENSE).
+[MIT](LICENSE)
