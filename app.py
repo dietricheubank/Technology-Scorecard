@@ -24,12 +24,18 @@ def summarize(metrics: list[Metric]) -> dict:
             "on_target": sum(m.on_target for m in metrics),
             "at_risk": [m.name for m in metrics if not m.on_target]}
 
+def fmt(value: float, unit: str) -> str:
+    """Symbols like % and h sit on the number; word units get a space (3.2 hours)."""
+    if not unit:
+        return f"{value}"
+    return f"{value}{unit}" if len(unit) <= 2 else f"{value} {unit}"
+
 def render(metrics: list[Metric]) -> str:
     info = summarize(metrics)
     lines = [f"TECHNOLOGY SCORECARD — {info['on_target']}/{info['total']} on target"]
     for m in metrics:
         status = "ON TARGET" if m.on_target else "AT RISK"
-        lines.append(f"{m.name}: {m.actual}{m.unit} / {m.target}{m.unit} [{status}]")
+        lines.append(f"{m.name}: {fmt(m.actual, m.unit)} / {fmt(m.target, m.unit)} [{status}]")
     return "\n".join(lines)
 
 SAMPLE = [

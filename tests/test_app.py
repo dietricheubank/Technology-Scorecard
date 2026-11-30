@@ -14,6 +14,10 @@ class ScorecardTests(unittest.TestCase):
             Metric("bad", 1, 2, "sideways")
     def test_report(self):
         self.assertIn("TECHNOLOGY SCORECARD", render(SAMPLE))
+    def test_units_are_spaced_only_when_they_are_words(self):
+        report = render([Metric("Restore", 3.2, 2, "down", "hours"), Metric("Avail", 99.9, 99.5, unit="%")])
+        self.assertIn("Restore: 3.2 hours / 2 hours [AT RISK]", report)
+        self.assertIn("Avail: 99.9% / 99.5% [ON TARGET]", report)
 
 if __name__ == "__main__":
     unittest.main()
