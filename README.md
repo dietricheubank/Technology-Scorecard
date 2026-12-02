@@ -30,7 +30,7 @@ Median restoration time: 3.2 hours / 2 hours [AT RISK]
 Milestones delivered: 87% / 90% [AT RISK]
 ```
 
-Each metric in the JSON has a name, an actual, a target, a direction (`up` when higher is better, `down` when lower is better) and a unit.
+Supply a nonempty JSON array. Each metric requires `name`, `actual`, and `target`. The optional `direction` defaults to `up` (higher is better). Set it to `down` for measures such as restoration time, where lower is better. A value equal to the target passes in either direction. Omit `unit` to display a plain number.
 
 ## Worked example: choosing the next investment
 
