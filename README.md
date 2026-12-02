@@ -32,6 +32,18 @@ Milestones delivered: 87% / 90% [AT RISK]
 
 Each metric in the JSON has a name, an actual, a target, a direction (`up` when higher is better, `down` when lower is better) and a unit.
 
+## Worked example: choosing the next investment
+
+A fictional IT director has funding for one improvement this month. Run `python cli.py examples/modern-work.json` to score the [three service measures](examples/modern-work.json).
+
+| Service | Evidence this month | Decision |
+| --- | --- | --- |
+| Clinical endpoints | The 90th-percentile sign-in took 68 seconds against a 45-second ceiling. Staff encounter this delay during shift changes. | Fund a pilot on the slowest workstations. Measure the same percentile at shift change before expanding the refresh. |
+| Voice migration | The pilot passed 92% of acceptance checks. The cutover gate requires 100%. | Hold the next migration wave. Assign the failed checks to the voice team and rerun them before setting a cutover date. |
+| Conference rooms | 98% of rooms passed their weekly check against a 95% target. | Repair the failing rooms from the maintenance budget and defer the fleet refresh. |
+
+The scorecard flags two services for attention. The director funds the endpoint pilot because the delay already affects staff. The voice team can address its failed checks within the existing pilot budget. Those operating assumptions explain the funding choice.
+
 ## What it answers
 
 - **Which KPIs need attention:** each actual is compared with its target in the right direction ([`app.py`](app.py)).
