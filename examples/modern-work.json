@@ -1,0 +1,23 @@
+[
+  {
+    "name": "Clinical workstation sign-in (90th percentile)",
+    "actual": 68,
+    "target": 45,
+    "direction": "down",
+    "unit": "seconds"
+  },
+  {
+    "name": "Voice pilot acceptance checks passed",
+    "actual": 92,
+    "target": 100,
+    "direction": "up",
+    "unit": "%"
+  },
+  {
+    "name": "Meeting rooms passing weekly checks",
+    "actual": 98,
+    "target": 95,
+    "direction": "up",
+    "unit": "%"
+  }
+]
