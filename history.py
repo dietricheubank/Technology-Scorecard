@@ -10,6 +10,8 @@ class Snapshot:
 def analyze_trend(snapshots: list[Snapshot], target: float, direction: str) -> dict:
     if direction not in ("up","down"):
         raise ValueError("direction must be up or down")
+    if not isfinite(target):
+        raise ValueError("finite target required")
     if not snapshots or any(not s.period or not isfinite(s.value) for s in snapshots):
         raise ValueError("nonempty finite snapshots required")
     if len({s.period for s in snapshots})!=len(snapshots):

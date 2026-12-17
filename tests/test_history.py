@@ -34,4 +34,11 @@ class TrendTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     analyze_trend(snapshots, 1, "up")
 
+    def test_nonfinite_targets(self):
+        for direction in ("up", "down"):
+            for target in (float("nan"), float("inf"), float("-inf")):
+                with self.subTest(direction=direction, target=target):
+                    with self.assertRaisesRegex(ValueError, "finite target required"):
+                        analyze_trend([Snapshot("a", 5)], target, direction)
+
 if __name__=="__main__": unittest.main()
